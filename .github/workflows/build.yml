@@ -106,7 +106,20 @@ jobs:
 
             The `.zip`, `.yml`, and `.blockmap` files are for the in-app auto-updater — you can ignore them.
 
-            **macOS first launch:** this build isn't notarized by Apple yet, so macOS may say it "could not verify" the app. Right-click the app → **Open** → **Open**, or run:
-            `xattr -dr com.apple.quarantine "/Applications/Airplane Banner.app"`
+            > ### ⚠️ macOS: this build is not signed or notarized
+            >
+            > macOS will say **"Airplane Banner.app" is damaged / contains malware**. It does not — that message is what macOS shows for any app without an Apple Developer signature. On **macOS 15 (Sequoia) and later, macOS may also delete the app automatically the first time you launch it.**
+            >
+            > The old right-click → **Open** trick no longer works on these versions.
+            >
+            > To install, drag the app to `/Applications`, then run this **before** launching it:
+            >
+            > ```
+            > xattr -dr com.apple.quarantine "/Applications/Airplane Banner.app"
+            > ```
+            >
+            > If macOS still blocks it, go to **System Settings → Privacy & Security**, scroll to the bottom, and click **Open Anyway**.
+            >
+            > On **macOS 26 (Tahoe)** even this may not be enough — the system can remove unsigned apps on launch regardless. Proper Apple notarization is the only real fix, and it is not in place yet. Until then, building from source (`npm install && npm start`) is the reliable option on Tahoe.
           files: artifacts/**/*
           fail_on_unmatched_files: true
